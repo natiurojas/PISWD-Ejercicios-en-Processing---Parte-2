@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PatronCuadricula - p5.js</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #1a1a1a; font-family: sans-serif; color: #ccc; }
+  </style>
+</head>
+<body>
+<script>
+// Generador de patrones en una cuadricula.
+// + / -  : mas / menos celdas en la cuadricula
+let cols = 8;
+let rows = 8;
+
+function setup() {
+  createCanvas(800, 600);
+}
+
+function draw() {
+  background(15);
+
+  let cw = width / cols;
+  let ch = height / rows;
+
+  for (let i = 0; i < cols; i++) {
+    for (let j = 0; j < rows; j++) {
+      let cx = i * cw + cw / 2;
+      let cy = j * ch + ch / 2;
+      let s = cw * 0.7;
+      let choice = (i + j) % 3;
+      let t = millis() / 1000.0;
+
+      push();
+      translate(cx, cy);
+      rotate(t * 0.5 + i * 0.4 + j * 0.4);
+
+      noStroke();
+      if (choice === 0) {
+        fill(255, 90, 90);
+        ellipse(0, 0, s, s);
+      } else if (choice === 1) {
+        fill(90, 220, 90);
+        rect(0, 0, s, s);
+      } else {
+        fill(90, 130, 255);
+        triangle(0, -s / 2, -s / 2, s / 2, s / 2, s / 2);
+      }
+      pop();
+    }
+  }
+}
+
+function keyPressed() {
+  if (key === '+') {
+    cols++;
+    rows++;
+  } else if (key === '-') {
+    if (cols > 1) cols--;
+    if (rows > 1) rows--;
+  }
+}
+</script>
+</body>
+</html>
