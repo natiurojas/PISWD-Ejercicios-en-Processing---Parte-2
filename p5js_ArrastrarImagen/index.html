@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ArrastrarImagen - p5.js</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #1a1a1a; font-family: sans-serif; color: #ccc; }
+  </style>
+</head>
+<body>
+<script>
+// Arrastrar la imagen con el mouse, desaparece con ESPACIO
+let x, y;
+let visible = true;
+let dragging = false;
+let offsetX, offsetY;
+
+function setup() {
+  createCanvas(800, 600);
+  x = 400;
+  y = 300;
+}
+
+function draw() {
+  background(30);
+  if (visible) {
+    drawImagen(x, y);
+  }
+}
+
+function mousePressed() {
+  if (visible && dist(mouseX, mouseY, x, y) < 80) {
+    dragging = true;
+    offsetX = mouseX - x;
+    offsetY = mouseY - y;
+  }
+}
+
+function mouseDragged() {
+  if (dragging) {
+    x = mouseX - offsetX;
+    y = mouseY - offsetY;
+  }
+}
+
+function mouseReleased() {
+  dragging = false;
+}
+
+function keyPressed() {
+  if (key === ' ') {
+    visible = false;
+  }
+}
+
+function drawImagen(cx, cy) {
+  push();
+  translate(cx, cy);
+
+  // Sol
+  fill(255, 220, 60);
+  noStroke();
+  ellipse(0, 0, 120, 120);
+
+  // Rayos
+  stroke(255, 220, 60);
+  strokeWeight(5);
+  for (let i = 0; i < 8; i++) {
+    let a = (i * TWO_PI) / 8;
+    line(cos(a) * 75, sin(a) * 75, cos(a) * 100, sin(a) * 100);
+  }
+
+  // Cara
+  noStroke();
+  fill(40);
+  ellipse(-20, -20, 14, 14);
+  ellipse(20, -20, 14, 14);
+  arc(0, 15, 50, 35, 0.2, PI - 0.2);
+  pop();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>FormasColores - p5.js</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #1a1a1a; font-family: sans-serif; color: #ccc; }
+  </style>
+</head>
+<body>
+<script>
+// Circulo, cuadrado y triangulo que cambian de color al hacer clic
+let r1, g1, b1;
+let r2, g2, b2;
+let r3, g3, b3;
+
+function setup() {
+  createCanvas(800, 600);
+  r1 = 255; g1 = 60; b1 = 60;
+  r2 = 60; g2 = 200; b2 = 60;
+  r3 = 60; g3 = 120; b3 = 255;
+}
+
+function draw() {
+  background(30);
+
+  // Circulo
+  fill(r1, g1, b1);
+  ellipse(200, 300, 180, 180);
+
+  // Cuadrado
+  fill(r2, g2, b2);
+  rect(350, 200, 200, 200);
+
+  // Triangulo
+  fill(r3, g3, b3);
+  triangle(680, 170, 560, 430, 800, 430);
+}
+
+function mousePressed() {
+  r1 = random(255); g1 = random(255); b1 = random(255);
+  r2 = random(255); g2 = random(255); b2 = random(255);
+  r3 = random(255); g3 = random(255); b3 = random(255);
+}
+</script>
+</body>
+</html>
